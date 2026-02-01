@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Rumbi 🤍</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      overflow: hidden;
+      background: #000;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 32px;
+      color: white;
+      transition: opacity 1s ease;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .content {
+      max-width: 640px;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .lyric {
+      font-size: 0.9rem;
+      opacity: 0.4;
+      font-style: italic;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 14px 30px;
+      border-radius: 30px;
+      border: none;
+      background: rgba(255,255,255,0.92);
+      color: #000;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .flowers {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.15;
+      z-index: 1;
+    }
+
+    /* Slide backgrounds */
+    #slide1 { background: linear-gradient(135deg, #ffb6c1, #ff69b4); }
+    #slide2 { background: linear-gradient(135deg, #8e44ad, #5f2c82); }
+    #slide3 { background: linear-gradient(135deg, #2193b0, #6dd5ed); }
+    #slide4 { background: linear-gradient(135deg, #56ab2f, #a8e063); }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1 -->
+  <div class="slide active" id="slide1">
+    <div class="flowers"></div>
+    <div class="content">
+      <h1>Rumbi, you are deeply loved 🤍</h1>
+      <p>
+        Even on the days you don’t feel it.<br>
+        Even when the world feels loud or heavy.
+      </p>
+      <div class="lyric">“You don’t have to try so hard.”</div>
+      <button onclick="nextSlide()">Continue 💗</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="slide" id="slide2">
+    <div class="flowers"></div>
+    <div class="content">
+      <h1>You are enough, Rumbi.</h1>
+      <p>
+        Your heart, your softness, your strength.<br>
+        You don’t need to change a thing to be worthy.
+      </p>
+      <div class="lyric">“I care for you still, and I will forever.”</div>
+      <button onclick="nextSlide()">Keep going 💜</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="slide" id="slide3">
+    <div class="flowers"></div>
+    <div class="content">
+      <h1>You don’t have to do life alone.</h1>
+      <p>
+        Rumbi, no matter what you’re facing,<br>
+        I’m choosing you — every time.
+      </p>
+      <button onclick="yesPressed()">Yes 💙</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 -->
+  <div class="slide" id="slide4">
+    <canvas id="fireworks"></canvas>
+    <div class="flowers"></div>
+    <div class="content">
+      <h1>Rumbi, I’ll always be here for you 🌿</h1>
+      <p>
+        Through growth. Through healing.<br>
+        Through every season of your life.<br><br>
+        This is my promise to you.
+      </p>
+      <div class="lyric">Always. No matter what.</div>
+    </div>
+  </div>
+
+  <script>
+    let current = 1;
+
+    function nextSlide() {
+      document.getElementById(`slide${current}`).classList.remove("active");
+      current++;
+      document.getElementById(`slide${current}`).classList.add("active");
+    }
+
+    function yesPressed() {
+      nextSlide();
+      startFireworks();
+    }
+
+    function startFireworks() {
+      const canvas = document.getElementById("fireworks");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      let particles = [];
+
+      function createFirework() {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height / 2;
+        for (let i = 0; i < 50; i++) {
+          particles.push({
+            x,
+            y,
+            vx: (Math.random() - 0.5) * 5,
+            vy: (Math.random() - 0.5) * 5,
+            life: 60
+          });
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, i) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life--;
+          ctx.fillStyle = "rgba(255,255,255,0.8)";
+          ctx.fillRect(p.x, p.y, 2, 2);
+          if (p.life <= 0) particles.splice(i, 1);
+        });
+        requestAnimationFrame(animate);
+      }
+
+      setInterval(createFirework, 900);
+      animate();
+    }
+  </script>
+</body>
+</html>
